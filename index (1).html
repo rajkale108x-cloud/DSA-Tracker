@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raj Kale | Coder Army DSA Tracker</title>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --card-bg: rgba(16, 20, 31, 0.88);
+      --border-glow: rgba(0, 240, 255, 0.3);
+      --cyan: #00f0ff;
+      --purple: #9d4edd;
+      --green: #00ff88;
+      --red: #ff3366;
+      --amber: #ffbe0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: radial-gradient(circle at top center, #111827 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: auto;
+    }
+
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .welcome-box h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), #ffffff, var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+    }
+
+    .quote-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--amber);
+      background: rgba(255, 190, 11, 0.12);
+      border: 1px solid rgba(255, 190, 11, 0.45);
+      box-shadow: 0 0 15px rgba(255, 190, 11, 0.25);
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 8px rgba(255, 190, 11, 0.2); }
+      to { box-shadow: 0 0 20px rgba(255, 190, 11, 0.6); }
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 14px;
+      padding: 16px 28px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 18px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.15);
+    }
+
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+    .stat-val { font-family: 'Courier New', Courier, monospace; font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+    .stat-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Strict Horizontal 3-Column Layout */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 16px;
+      padding: 0 28px 24px 28px;
+      min-height: 520px;
+      width: 100%;
+    }
+
+    .col {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1), min-width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sidebar {
+      width: 290px;
+      min-width: 290px;
+      max-height: 620px;
+    }
+
+    .sidebar.collapsed {
+      width: 54px;
+      min-width: 54px;
+      cursor: pointer;
+    }
+
+    .sidebar.collapsed .col-body,
+    .sidebar.collapsed .col-title-text {
+      display: none;
+    }
+
+    .col-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .sidebar.collapsed .col-header {
+      flex-direction: column;
+      padding: 16px 0;
+      height: 100%;
+      border-bottom: none;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .vertical-label {
+      display: none;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .sidebar.collapsed .vertical-label { display: block; }
+
+    .toggle-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--cyan);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn:hover {
+      background: var(--cyan);
+      color: #000;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .col-body {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lec-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .lec-item.done { border-left: 3px solid var(--green); color: #cbd5e1; }
+    .lec-item.upcoming { border-left: 3px solid var(--purple); }
+    .lec-item:hover { background: rgba(255, 255, 255, 0.08); transform: translateX(2px); }
+
+    /* Center Spotlight Column */
+    .center-col {
+      flex: 1;
+      min-width: 340px;
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.1), inset 0 0 25px rgba(157, 78, 221, 0.08);
+      padding: 24px;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .module-pill {
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(157, 78, 221, 0.2);
+      border: 1px solid var(--purple);
+      color: #e9d5ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(157, 78, 221, 0.35);
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 12px auto;
+    }
+
+    svg.progress-ring { transform: rotate(-90deg); width: 170px; height: 170px; }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 12; }
+    .ring-fill {
+      fill: none;
+      stroke: url(#neonGrad);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.65));
+    }
+
+    .ring-center-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct { font-family: 'Courier New', Courier, monospace; font-size: 1.8rem; font-weight: 900; color: #fff; }
+    .ring-lec { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
+
+    .current-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin: 6px 0;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0099ff);
+      color: #030712;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+    }
+
+    .btn-primary:hover { transform: scale(1.04); box-shadow: 0 0 28px rgba(0, 240, 255, 0.75); }
+
+    .btn-yt {
+      background: rgba(255, 51, 102, 0.16);
+      border: 1px solid var(--red);
+      color: #fff;
+    }
+
+    .btn-yt:hover { background: var(--red); box-shadow: 0 0 18px rgba(255, 51, 102, 0.55); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: #fff; }
+
+    /* Built-in Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header>
+    <div class="welcome-box">
+      <h1>Welcome, Raj Kale 🚀</h1>
+      <div class="quote-badge">⚡ "Hardwork never betray!!"</div>
+    </div>
+    <div style="text-align: right; font-size: 0.82rem; color: var(--text-muted);">
+      <div>Target: <strong style="color: var(--cyan);">Coder Army C++ DSA (163 Lectures)</strong></div>
+      <div id="todayDisplay">Today: Loading...</div>
+    </div>
+  </header>
+
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Completion</div>
+      <div class="stat-val" id="statPct" style="color: var(--cyan);">0%</div>
+      <div class="stat-sub" id="statCount">0 / 163 Lectures</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Journey Days</div>
+      <div class="stat-val" id="statDays" style="color: #fff;">0 Days</div>
+      <div class="stat-sub">Started Sept 16, 2026</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Lag / Pace Status</div>
+      <div class="stat-val" id="statLag">0 Lectures</div>
+      <div class="stat-sub" id="statLagSub">Checking schedule...</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Predicted Finish</div>
+      <div class="stat-val" id="statFinish" style="color: var(--purple);">--</div>
+      <div class="stat-sub">Goal: Mar 16, 2027</div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Completed -->
+    <aside class="col sidebar" id="leftSidebar">
+      <div class="col-header">
+        <span class="col-title-text" style="color: var(--green);">✅ Completed (<span id="doneBadge">0</span>)</span>
+        <button class="toggle-btn" onclick="toggleSidebar('leftSidebar', 'leftArrow')" title="Minimize/Expand Completed">
+          <span id="leftArrow">◀</span>
+        </button>
+        <span class="vertical-label" onclick="toggleSidebar('leftSidebar', 'leftArrow')">Completed</span>
+      </div>
+      <div class="col-body" id="completedList"></div>
+    </aside>
+
+    <!-- Center Spotlight: Current Lecture -->
+    <section class="col center-col">
+      <div class="module-pill" id="currentModule">Module: Loading...</div>
+
+      <div class="ring-wrap">
+        <svg class="progress-ring" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#9d4edd" />
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70"></circle>
+        </svg>
+        <div class="ring-center-text">
+          <div class="ring-pct" id="ringPctText">0%</div>
+          <div class="ring-lec" id="ringLecText">Lec 30</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan);">Now Watching</div>
+        <h2 class="current-title" id="currentTitle">Lecture 30</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 440px; margin: 0 auto;">
+          Stay consistent, Raj! Click any lecture on the left or right to jump directly, or mark this lecture complete.
+        </p>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-ghost" onclick="changeLecture(-1)">⏪ Prev</button>
+        <a class="btn btn-yt" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+        <button class="btn btn-primary" onclick="markComplete()">✔ Complete & Next</button>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Up Next -->
+    <aside class="col sidebar" id="rightSidebar">
+      <div class="col-header">
+        <button class="toggle-btn" onclick="toggleSidebar('rightSidebar', 'rightArrow')" title="Minimize/Expand Up Next">
+          <span id="rightArrow">▶</span>
+        </button>
+        <span class="col-title-text" style="color: var(--purple);">⏭ Up Next (<span id="nextBadge">0</span>)</span>
+        <span class="vertical-label" onclick="toggleSidebar('rightSidebar', 'rightArrow')">Up Next</span>
+      </div>
+      <div class="col-body" id="upcomingList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const TOTAL_LECTURES = 163;
+    const START_DATE = new Date("2026-09-16T00:00:00");
+    const TARGET_DATE = new Date("2027-03-16T00:00:00");
+
+    let saved = localStorage.getItem("raj_dsa_completed");
+    let completedCount = saved !== null ? parseInt(saved, 10) : 29;
+
+    function getModule(lec) {
+      if (lec <= 9) return "Fundamentals & C++ Basics";
+      if (lec <= 13) return "Pattern Printing";
+      if (lec <= 24) return "Arrays & Vectors";
+      if (lec <= 34) return "Sorting & Binary Search";
+      if (lec <= 43) return "Strings & C++ STL";
+      if (lec <= 60) return "Recursion & Backtracking";
+      if (lec <= 75) return "OOPs & File Handling";
+      if (lec <= 86) return "Linked Lists";
+      if (lec <= 94) return "Stacks";
+      if (lec <= 98) return "Queues";
+      if (lec <= 113) return "Binary Trees";
+      if (lec <= 123) return "Binary Search Trees";
+      if (lec <= 130) return "Heaps & Priority Queue";
+      if (lec <= 133) return "Hashing & Tries";
+      if (lec <= 143) return "Graphs";
+      return "Dynamic Programming";
+    }
+
+    function toggleSidebar(sidebarId, arrowId) {
+      const sb = document.getElementById(sidebarId);
+      const arrow = document.getElementById(arrowId);
+      sb.classList.toggle("collapsed");
+      const isCollapsed = sb.classList.contains("collapsed");
+      if (sidebarId === "leftSidebar") arrow.textContent = isCollapsed ? "▶" : "◀";
+      if (sidebarId === "rightSidebar") arrow.textContent = isCollapsed ? "◀" : "▶";
+    }
+
+    function jumpToLecture(lecNum) {
+      completedCount = Math.max(0, Math.min(TOTAL_LECTURES, lecNum - 1));
+      localStorage.setItem("raj_dsa_completed", completedCount);
+      render();
+    }
+
+    function markComplete() {
+      if (completedCount < TOTAL_LECTURES) {
+        completedCount++;
+        localStorage.setItem("raj_dsa_completed", completedCount);
+        launchConfetti();
+        render();
+      }
+    }
+
+    function changeLecture(delta) {
+      completedCount = Math.max(0, Math.min(TOTAL_LECTURES, completedCount + delta));
+      localStorage.setItem("raj_dsa_completed", completedCount);
+      render();
+    }
+
+    /* Self-contained Neon Confetti Engine */
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#00f0ff", "#9d4edd", "#00ff88", "#ffbe0b", "#ff3366"];
+      const particles = Array.from({ length: 65 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.65,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 1) * 14 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35;
+          p.alpha -= 0.018;
+          if (p.alpha > 0) {
+            active = true;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (active) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    function render() {
+      const now = new Date();
+      document.getElementById("todayDisplay").textContent = "Today: " + now.toDateString();
+
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const daysElapsed = Math.max(1, Math.floor((now - START_DATE) / msPerDay));
+      const totalPlanDays = Math.max(1, Math.floor((TARGET_DATE - START_DATE) / msPerDay));
+      const requiredPace = TOTAL_LECTURES / totalPlanDays;
+      const expectedCompleted = Math.min(TOTAL_LECTURES, Math.round(daysElapsed * requiredPace));
+      const diff = completedCount - expectedCompleted;
+
+      const pct = ((completedCount / TOTAL_LECTURES) * 100).toFixed(1);
+      const offset = 440 - (440 * (completedCount / TOTAL_LECTURES));
+      document.getElementById("ringFill").style.strokeDashoffset = offset;
+      document.getElementById("ringPctText").textContent = pct + "%";
+      document.getElementById("statPct").textContent = pct + "%";
+      document.getElementById("statCount").textContent = `${completedCount} / ${TOTAL_LECTURES} Lectures`;
+      document.getElementById("statDays").textContent = `${daysElapsed} Days`;
+
+      const lagEl = document.getElementById("statLag");
+      const lagSub = document.getElementById("statLagSub");
+      if (diff >= 0) {
+        lagEl.textContent = `+${diff} Ahead`;
+        lagEl.style.color = "var(--green)";
+        lagSub.textContent = "On track to crush your goal!";
+      } else {
+        const behind = Math.abs(diff);
+        const daysBehind = Math.ceil(behind / requiredPace);
+        lagEl.textContent = `${behind} Behind`;
+        lagEl.style.color = "var(--red)";
+        lagSub.textContent = `~${daysBehind} days lag (Expected: ${expectedCompleted})`;
+      }
+
+      const currentSpeed = completedCount / daysElapsed;
+      const remaining = TOTAL_LECTURES - completedCount;
+      if (currentSpeed > 0) {
+        const daysLeft = Math.ceil(remaining / currentSpeed);
+        const finishDate = new Date(now.getTime() + daysLeft * msPerDay);
+        document.getElementById("statFinish").textContent = finishDate.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      } else {
+        document.getElementById("statFinish").textContent = "Mar 16, 2027";
+      }
+
+      const currentLec = Math.min(TOTAL_LECTURES, completedCount + 1);
+      document.getElementById("ringLecText").textContent = completedCount >= TOTAL_LECTURES ? "DONE!" : `Lec ${currentLec}`;
+      document.getElementById("currentModule").textContent = `Module: ${getModule(currentLec)}`;
+      document.getElementById("currentTitle").textContent = completedCount >= TOTAL_LECTURES
+        ? "🎉 Playlist Conquered!"
+        : `Lecture ${currentLec}: ${getModule(currentLec)}`;
+
+      const ytQuery = encodeURIComponent(`Rohit Negi Coder Army C++ DSA Lecture ${currentLec}`);
+      document.getElementById("ytLink").href = `https://www.youtube.com/results?search_query=${ytQuery}`;
+
+      const compList = document.getElementById("completedList");
+      compList.innerHTML = "";
+      document.getElementById("doneBadge").textContent = completedCount;
+      for (let i = completedCount; i >= 1; i--) {
+        compList.innerHTML += `<div class="lec-item done" onclick="jumpToLecture(${i})" title="Click to set Lecture ${i} as current"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>✔</span></div>`;
+      }
+
+      const upList = document.getElementById("upcomingList");
+      upList.innerHTML = "";
+      const remCount = TOTAL_LECTURES - currentLec;
+      document.getElementById("nextBadge").textContent = Math.max(0, remCount);
+      for (let i = currentLec + 1; i <= TOTAL_LECTURES; i++) {
+        upList.innerHTML += `<div class="lec-item upcoming" onclick="jumpToLecture(${i})" title="Click to jump to Lecture ${i}"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>🔒</span></div>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
