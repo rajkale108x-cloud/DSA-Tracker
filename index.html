@@ -6,259 +6,345 @@
   <title>Raj Kale | Coder Army DSA Tracker</title>
   <style>
     :root {
-      --bg-dark: #07090e;
-      --card-bg: rgba(16, 20, 31, 0.88);
-      --border-glow: rgba(0, 240, 255, 0.3);
+      --glass-bg: rgba(13, 19, 31, 0.54);
+      --glass-strong: rgba(10, 15, 26, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.35);
       --cyan: #00f0ff;
-      --purple: #9d4edd;
+      --purple: #b565ff;
       --green: #00ff88;
       --red: #ff3366;
       --amber: #ffbe0b;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: radial-gradient(circle at top center, #111827 0%, var(--bg-dark) 75%);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: auto;
+      overflow-x: hidden;
+      position: relative;
+      background-color: #0b1622;
+    }
+
+    /* Sunny Mountain & River HD Nature Wallpaper + Subtle Film Grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(8, 15, 28, 0.32) 0%, rgba(7, 12, 22, 0.62) 100%),
+        url("https://unsplash.com") center/cover no-repeat fixed;
+      transform: scale(1.02);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* iPhone Frosted Glass Surface Utility */
+    .ios-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-highlight);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     header {
-      padding: 18px 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin: 12px 22px 0 22px;
+      padding: 12px 24px;
+      border-radius: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      background: rgba(7, 9, 14, 0.92);
-      backdrop-filter: blur(12px);
+      gap: 14px;
     }
 
     .welcome-box h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      background: linear-gradient(90deg, var(--cyan), #ffffff, var(--purple));
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), #e0aaff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 25px rgba(0, 240, 255, 0.3);
+      text-shadow: 0 2px 18px rgba(0, 240, 255, 0.3);
     }
 
     .quote-badge {
       display: inline-block;
-      margin-top: 6px;
-      padding: 4px 14px;
+      margin-top: 5px;
+      padding: 4px 13px;
       border-radius: 20px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      color: var(--amber);
-      background: rgba(255, 190, 11, 0.12);
-      border: 1px solid rgba(255, 190, 11, 0.45);
-      box-shadow: 0 0 15px rgba(255, 190, 11, 0.25);
-      animation: pulseGlow 2.5s infinite alternate;
+      letter-spacing: 0.4px;
+      color: #ffe066;
+      background: rgba(255, 190, 11, 0.18);
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      box-shadow: 0 0 15px rgba(255, 190, 11, 0.28);
     }
 
-    @keyframes pulseGlow {
-      from { box-shadow: 0 0 8px rgba(255, 190, 11, 0.2); }
-      to { box-shadow: 0 0 20px rgba(255, 190, 11, 0.6); }
+    /* Free Fire Style Big Competitive Rank Emblem HUD */
+    .rank-center-hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 18px;
+      border-radius: 18px;
+      background: rgba(8, 12, 22, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
+    .rank-emblem-box {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .rank-emblem-box:hover {
+      transform: scale(1.08);
+    }
+
+    .rank-details {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .batch-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .rank-title-big {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .rank-bronze-txt { color: #f4a261; text-shadow: 0 0 14px rgba(205, 127, 50, 0.7); }
+    .rank-silver-txt { color: #f1f5f9; text-shadow: 0 0 14px rgba(203, 213, 225, 0.75); }
+    .rank-gold-txt { color: #ffd700; text-shadow: 0 0 16px rgba(255, 215, 0, 0.8); }
+    .rank-platinum-txt { color: #00f0ff; text-shadow: 0 0 18px rgba(0, 240, 255, 0.85); }
+    .rank-master-txt { color: #f0abfc; text-shadow: 0 0 20px rgba(217, 70, 239, 0.9); }
+    .rank-gm-txt {
+      background: linear-gradient(90deg, #ff2a6d, #ffd700, #ff2a6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(255, 42, 109, 0.85));
+    }
+
+    .rank-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 700;
+    }
+
+    /* Top Right Streak & Speed Corner */
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .hud-pills-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .streak-pill {
+      padding: 5px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.28), rgba(255, 51, 102, 0.28));
+      border: 1px solid rgba(255, 140, 50, 0.65);
+      color: #ffb703;
+      font-weight: 800;
+      font-size: 0.8rem;
+      box-shadow: 0 0 14px rgba(255, 107, 0, 0.3);
+    }
+
+    .top-speed-pill {
+      padding: 5px 12px;
+      border-radius: 11px;
+      background: rgba(0, 240, 255, 0.16);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: var(--cyan);
+      font-weight: 800;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.8rem;
+    }
+
+    /* 4 Top Stat Cards */
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(4, minmax(180px, 1fr));
-      gap: 14px;
-      padding: 16px 28px;
+      grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 12px;
+      padding: 12px 22px;
     }
 
     .stat-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 14px 18px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 16px;
+      padding: 11px 16px;
+      transition: transform 0.2s ease, border-color 0.3s ease;
     }
 
     .stat-card:hover {
       transform: translateY(-2px);
       border-color: var(--cyan);
-      box-shadow: 0 6px 20px rgba(0, 240, 255, 0.15);
     }
 
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
-    .stat-val { font-family: 'Courier New', Courier, monospace; font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
-    .stat-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+    .stat-val { font-family: 'Courier New', Courier, monospace; font-size: 1.32rem; font-weight: 900; margin-top: 2px; }
+    .stat-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
 
-    /* Strict Horizontal 3-Column Layout */
+    /* Main Workspace: Big Center Console + Compact Stacked Right Sidebar */
     .workspace {
       flex: 1;
       display: flex;
       flex-direction: row;
-      flex-wrap: nowrap;
-      gap: 16px;
-      padding: 0 28px 24px 28px;
-      min-height: 520px;
+      gap: 14px;
+      padding: 0 22px 20px 22px;
       width: 100%;
     }
 
-    .col {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1), min-width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .sidebar {
-      width: 290px;
-      min-width: 290px;
-      max-height: 620px;
-    }
-
-    .sidebar.collapsed {
-      width: 54px;
-      min-width: 54px;
-      cursor: pointer;
-    }
-
-    .sidebar.collapsed .col-body,
-    .sidebar.collapsed .col-title-text {
-      display: none;
-    }
-
-    .col-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .sidebar.collapsed .col-header {
-      flex-direction: column;
-      padding: 16px 0;
-      height: 100%;
-      border-bottom: none;
-      justify-content: flex-start;
-      gap: 20px;
-    }
-
-    .vertical-label {
-      display: none;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      transform: rotate(180deg);
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .sidebar.collapsed .vertical-label { display: block; }
-
-    .toggle-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--cyan);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      transition: all 0.2s;
-    }
-
-    .toggle-btn:hover {
-      background: var(--cyan);
-      color: #000;
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    .col-body {
-      padding: 12px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .lec-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.82rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: 0.2s;
-      cursor: pointer;
-    }
-
-    .lec-item.done { border-left: 3px solid var(--green); color: #cbd5e1; }
-    .lec-item.upcoming { border-left: 3px solid var(--purple); }
-    .lec-item:hover { background: rgba(255, 255, 255, 0.08); transform: translateX(2px); }
-
-    /* Center Spotlight Column */
+    /* Center Console */
     .center-col {
       flex: 1;
-      min-width: 340px;
-      border: 1px solid var(--border-glow);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.1), inset 0 0 25px rgba(157, 78, 221, 0.08);
-      padding: 24px;
-      justify-content: space-between;
+      min-width: 420px;
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       text-align: center;
+      gap: 10px;
+    }
+
+    .top-center-strip {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .module-pill {
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: 20px;
-      background: rgba(157, 78, 221, 0.2);
-      border: 1px solid var(--purple);
-      color: #e9d5ff;
-      font-size: 0.82rem;
+      background: rgba(157, 78, 221, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      color: #f3e8ff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.35);
+    }
+
+    /* Compact External Platforms Mini-Strip (Target: 100 each) */
+    .cp-mini-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: rgba(8, 12, 22, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
       font-weight: 700;
-      box-shadow: 0 0 15px rgba(157, 78, 221, 0.35);
+    }
+
+    .cp-chip .cp-name { color: #e2e8f0; }
+    .cp-chip .cp-count {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      color: var(--green);
+      cursor: pointer;
+    }
+    .cp-chip button {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .cp-chip button:hover { background: var(--cyan); color: #000; }
+
+    .spotlight-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      width: 100%;
+      margin: 2px 0;
     }
 
     .ring-wrap {
       position: relative;
-      width: 170px;
-      height: 170px;
-      margin: 12px auto;
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
     }
 
-    svg.progress-ring { transform: rotate(-90deg); width: 170px; height: 170px; }
-    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 12; }
+    svg.progress-ring { transform: rotate(-90deg); width: 126px; height: 126px; }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 11; }
     .ring-fill {
       fill: none;
       stroke: url(#neonGrad);
-      stroke-width: 12;
+      stroke-width: 11;
       stroke-linecap: round;
       stroke-dasharray: 440;
       stroke-dashoffset: 440;
       transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.65));
+      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.75));
     }
 
     .ring-center-text {
@@ -270,64 +356,272 @@
       justify-content: center;
     }
 
-    .ring-pct { font-family: 'Courier New', Courier, monospace; font-size: 1.8rem; font-weight: 900; color: #fff; }
-    .ring-lec { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
+    .ring-pct { font-family: 'Courier New', Courier, monospace; font-size: 1.4rem; font-weight: 900; color: #fff; }
+    .ring-lec { font-size: 0.75rem; color: var(--cyan); font-weight: 800; }
+
+    .now-watching-info {
+      text-align: left;
+      max-width: 420px;
+    }
 
     .current-title {
-      font-size: 1.5rem;
+      font-size: 1.32rem;
       font-weight: 900;
-      margin: 6px 0;
+      margin: 3px 0 8px 0;
       color: #fff;
-      text-shadow: 0 0 15px rgba(0, 240, 255, 0.45);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
 
     .controls {
       display: flex;
-      gap: 12px;
+      gap: 9px;
       flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 12px;
     }
 
     .btn {
-      padding: 12px 20px;
-      border-radius: 12px;
+      padding: 9px 15px;
+      border-radius: 11px;
       border: none;
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 800;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       text-decoration: none;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--cyan), #0099ff);
       color: #030712;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
     }
-
-    .btn-primary:hover { transform: scale(1.04); box-shadow: 0 0 28px rgba(0, 240, 255, 0.75); }
+    .btn-primary:hover { transform: scale(1.03); box-shadow: 0 0 26px rgba(0, 240, 255, 0.8); }
 
     .btn-yt {
-      background: rgba(255, 51, 102, 0.16);
-      border: 1px solid var(--red);
+      background: rgba(255, 51, 102, 0.25);
+      border: 1px solid rgba(255, 51, 102, 0.75);
+      color: #fff;
+    }
+    .btn-yt:hover { background: var(--red); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-ghost:hover { border-color: #fff; }
+
+    /* Calendar & Pace Battle Box */
+    .cal-panel {
+      width: 100%;
+      max-width: 620px;
+      margin-top: 4px;
+      background: rgba(8, 13, 24, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    .pace-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.78rem;
+    }
+
+    .pace-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.15);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      color: var(--cyan);
+      font-weight: 800;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .pace-pill.warn {
+      background: rgba(255, 190, 11, 0.18);
+      border-color: rgba(255, 190, 11, 0.5);
+      color: #ffe066;
+    }
+
+    .pace-pill.crushed {
+      background: rgba(0, 255, 136, 0.2);
+      border-color: rgba(0, 255, 136, 0.55);
+      color: var(--green);
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .cal-month-title {
+      font-weight: 800;
+      font-size: 0.92rem;
       color: #fff;
     }
 
-    .btn-yt:hover { background: var(--red); box-shadow: 0 0 18px rgba(255, 51, 102, 0.55); }
+    .cal-nav { display: flex; gap: 5px; }
+    .cal-nav button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 7px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .cal-nav button:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
     }
 
-    .btn-ghost:hover { color: #fff; border-color: #fff; }
+    .cal-dow {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      padding-bottom: 3px;
+    }
 
-    /* Built-in Confetti Canvas */
+    .cal-day {
+      position: relative;
+      min-height: 33px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .cal-day.empty { background: transparent; border-color: transparent; }
+
+    .cal-day.done-day {
+      background: rgba(0, 255, 136, 0.2);
+      border-color: rgba(0, 255, 136, 0.6);
+      color: #fff;
+    }
+    .cal-day.done-day .day-tag { font-size: 0.6rem; color: var(--green); font-weight: 900; line-height: 1; }
+
+    .cal-day.today-day {
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .cal-day.goal-day {
+      border: 1px dashed var(--amber);
+      background: rgba(255, 190, 11, 0.16);
+      color: #ffe066;
+    }
+
+    .cal-day.boss-day {
+      background: rgba(255, 51, 102, 0.32);
+      border: 1.5px solid var(--red);
+      color: #fff;
+      font-weight: 900;
+      animation: bossPulse 1.8s infinite alternate;
+    }
+
+    @keyframes bossPulse {
+      from { box-shadow: 0 0 6px rgba(255, 51, 102, 0.45); }
+      to { box-shadow: 0 0 18px rgba(255, 51, 102, 0.9); }
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .dot.done { background: var(--green); }
+    .dot.today { border: 2px solid var(--cyan); }
+    .dot.goal { border: 1px dashed var(--amber); background: rgba(255, 190, 11, 0.35); }
+    .dot.boss { background: var(--red); }
+
+    /* Compact Stacked Right Sidebar (Completed Top + Up Next Bottom, ~4-5 items each) */
+    .right-stack-col {
+      width: 295px;
+      min-width: 295px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini-drawer {
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .drawer-body {
+      padding: 8px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      /* Shows ~4-5 compact lecture rows without hogging space */
+      max-height: 205px;
+    }
+
+    .lec-item {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .lec-item.done { border-left: 3px solid var(--green); }
+    .lec-item.upcoming { border-left: 3px solid var(--purple); }
+    .lec-item:hover { background: rgba(255, 255, 255, 0.14); transform: translateX(2px); }
+
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -335,106 +629,176 @@
       z-index: 9999;
     }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 10px; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 10px; }
+
+    @media (max-width: 960px) {
+      .workspace { flex-direction: column; }
+      .right-stack-col { width: 100%; min-width: 100%; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
 
-  <header>
+  <header class="ios-glass">
     <div class="welcome-box">
       <h1>Welcome, Raj Kale 🚀</h1>
       <div class="quote-badge">⚡ "Hardwork never betray!!"</div>
     </div>
-    <div style="text-align: right; font-size: 0.82rem; color: var(--text-muted);">
-      <div>Target: <strong style="color: var(--cyan);">Coder Army C++ DSA (163 Lectures)</strong></div>
-      <div id="todayDisplay">Today: Loading...</div>
+
+    <!-- Top Center: Big Free Fire Style Winged Rank Emblem + Batch -->
+    <div class="rank-center-hud">
+      <div class="rank-emblem-box" id="rankEmblemSvg"></div>
+      <div class="rank-details">
+        <div class="batch-tag">⚔️ CODER ARMY C++ DSA · BATCH 2027</div>
+        <div class="rank-title-big rank-bronze-txt" id="rankBadge">BRONZE</div>
+        <div class="rank-sub" id="rankSub">Pace: 0.00x · Next: Silver (0.50x)</div>
+      </div>
+    </div>
+
+    <!-- Top Right: Streak, Speed & Target -->
+    <div class="header-right">
+      <div class="hud-pills-row">
+        <div class="streak-pill" id="streakBadge">🔥 0 Day Streak</div>
+        <div class="top-speed-pill" id="topSpeedBadge">⚡ 0.00 Lecs/Day</div>
+      </div>
+      <div>Target: <strong style="color: var(--cyan);">163 Lectures</strong> · <span id="todayDisplay">Today</span></div>
     </div>
   </header>
 
   <section class="stats-bar">
-    <div class="stat-card">
+    <div class="stat-card ios-glass">
       <div class="stat-label">Completion</div>
       <div class="stat-val" id="statPct" style="color: var(--cyan);">0%</div>
       <div class="stat-sub" id="statCount">0 / 163 Lectures</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card ios-glass">
       <div class="stat-label">Journey Days</div>
       <div class="stat-val" id="statDays" style="color: #fff;">0 Days</div>
       <div class="stat-sub">Started Sept 16, 2026</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card ios-glass">
       <div class="stat-label">Lag / Pace Status</div>
-      <div class="stat-val" id="statLag">0 Lectures</div>
+      <div class="stat-val" id="statLag">0 Lecs</div>
       <div class="stat-sub" id="statLagSub">Checking schedule...</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card ios-glass">
       <div class="stat-label">Predicted Finish</div>
-      <div class="stat-val" id="statFinish" style="color: var(--purple);">--</div>
+      <div class="stat-val" id="statFinish" style="color: var(--red);">--</div>
       <div class="stat-sub">Goal: Mar 16, 2027</div>
     </div>
   </section>
 
   <main class="workspace">
-    <!-- Left Sidebar: Completed -->
-    <aside class="col sidebar" id="leftSidebar">
-      <div class="col-header">
-        <span class="col-title-text" style="color: var(--green);">✅ Completed (<span id="doneBadge">0</span>)</span>
-        <button class="toggle-btn" onclick="toggleSidebar('leftSidebar', 'leftArrow')" title="Minimize/Expand Completed">
-          <span id="leftArrow">◀</span>
-        </button>
-        <span class="vertical-label" onclick="toggleSidebar('leftSidebar', 'leftArrow')">Completed</span>
-      </div>
-      <div class="col-body" id="completedList"></div>
-    </aside>
+    <!-- Center Spotlight: Current Lecture + External Arena + Battle Calendar -->
+    <section class="center-col ios-glass">
+      <div class="top-center-strip">
+        <div class="module-pill" id="currentModule">Module: Loading...</div>
 
-    <!-- Center Spotlight: Current Lecture -->
-    <section class="col center-col">
-      <div class="module-pill" id="currentModule">Module: Loading...</div>
-
-      <div class="ring-wrap">
-        <svg class="progress-ring" viewBox="0 0 160 160">
-          <defs>
-            <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#00f0ff" />
-              <stop offset="100%" stop-color="#9d4edd" />
-            </linearGradient>
-          </defs>
-          <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
-          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70"></circle>
-        </svg>
-        <div class="ring-center-text">
-          <div class="ring-pct" id="ringPctText">0%</div>
-          <div class="ring-lec" id="ringLecText">Lec 30</div>
+        <!-- Compact External Platforms Counter (Target: 100 each) -->
+        <div class="cp-mini-strip" title="Click + / - or click number to edit solved problems (Target: 100 each)">
+          <div class="cp-chip">
+            <span class="cp-name">🟡 LC:</span>
+            <span class="cp-count" id="lcCount" onclick="editPlatform('lc')">0</span><span style="color:#94a3b8">/100</span>
+            <button onclick="stepPlatform('lc', -1)">−</button>
+            <button onclick="stepPlatform('lc', 1)">+</button>
+          </div>
+          <div class="cp-chip">
+            <span class="cp-name">🟢 GFG:</span>
+            <span class="cp-count" id="gfgCount" onclick="editPlatform('gfg')">0</span><span style="color:#94a3b8">/100</span>
+            <button onclick="stepPlatform('gfg', -1)">−</button>
+            <button onclick="stepPlatform('gfg', 1)">+</button>
+          </div>
+          <div class="cp-chip">
+            <span class="cp-name">🔵 CF:</span>
+            <span class="cp-count" id="cfCount" onclick="editPlatform('cf')">0</span><span style="color:#94a3b8">/100</span>
+            <button onclick="stepPlatform('cf', -1)">−</button>
+            <button onclick="stepPlatform('cf', 1)">+</button>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan);">Now Watching</div>
-        <h2 class="current-title" id="currentTitle">Lecture 30</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 440px; margin: 0 auto;">
-          Stay consistent, Raj! Click any lecture on the left or right to jump directly, or mark this lecture complete.
-        </p>
+      <div class="spotlight-row">
+        <div class="ring-wrap">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#b565ff" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+            <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="ring-center-text">
+            <div class="ring-pct" id="ringPctText">0%</div>
+            <div class="ring-lec" id="ringLecText">Lec 30</div>
+          </div>
+        </div>
+
+        <div class="now-watching-info">
+          <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--cyan); font-weight: 800;">Now Watching</div>
+          <h2 class="current-title" id="currentTitle">Lecture 30</h2>
+          <div class="controls">
+            <button class="btn btn-ghost" onclick="changeLecture(-1)">⏪ Prev</button>
+            <a class="btn btn-yt" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+            <button class="btn btn-primary" onclick="markComplete()">✔ Complete & Next</button>
+          </div>
+        </div>
       </div>
 
-      <div class="controls">
-        <button class="btn btn-ghost" onclick="changeLecture(-1)">⏪ Prev</button>
-        <a class="btn btn-yt" id="ytLink" href="#" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
-        <button class="btn btn-primary" onclick="markComplete()">✔ Complete & Next</button>
+      <!-- Interactive Battle Calendar & Daily Pace Tracker -->
+      <div class="cal-panel">
+        <div class="pace-banner">
+          <div>
+            <span style="color: var(--text-muted);">Today's Pace:</span>
+            <span class="pace-pill" id="todayPacePill">0 / 2 Lecs</span>
+          </div>
+          <div>
+            <span style="color: var(--text-muted);">Current Speed:</span>
+            <span class="pace-pill" id="speedPill">0.00/day</span>
+          </div>
+        </div>
+
+        <div class="cal-header">
+          <div class="cal-month-title" id="calMonthLabel">December 2026</div>
+          <div class="cal-nav">
+            <button onclick="shiftMonth(-1)" title="Previous Month">◀</button>
+            <button onclick="jumpTodayMonth()" title="Jump to Today">Today</button>
+            <button onclick="shiftMonth(1)" title="Next Month">▶</button>
+          </div>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="cal-legend">
+          <span class="legend-item"><span class="dot done"></span> Done</span>
+          <span class="legend-item"><span class="dot today"></span> Today</span>
+          <span class="legend-item"><span class="dot goal"></span> Goal (Mar 16)</span>
+          <span class="legend-item"><span class="dot boss"></span> 👹 Final Boss (Est. End)</span>
+        </div>
       </div>
     </section>
 
-    <!-- Right Sidebar: Up Next -->
-    <aside class="col sidebar" id="rightSidebar">
-      <div class="col-header">
-        <button class="toggle-btn" onclick="toggleSidebar('rightSidebar', 'rightArrow')" title="Minimize/Expand Up Next">
-          <span id="rightArrow">▶</span>
-        </button>
-        <span class="col-title-text" style="color: var(--purple);">⏭ Up Next (<span id="nextBadge">0</span>)</span>
-        <span class="vertical-label" onclick="toggleSidebar('rightSidebar', 'rightArrow')">Up Next</span>
+    <!-- Single Compact Right Column: Completed Above + Up Next Below -->
+    <aside class="right-stack-col">
+      <div class="mini-drawer ios-glass">
+        <div class="drawer-header" style="color: var(--green);">
+          <span>✅ Completed (<span id="doneBadge">0</span>)</span>
+          <span style="font-size: 0.7rem; color: var(--text-muted);">Latest 4</span>
+        </div>
+        <div class="drawer-body" id="completedList"></div>
       </div>
-      <div class="col-body" id="upcomingList"></div>
+
+      <div class="mini-drawer ios-glass">
+        <div class="drawer-header" style="color: #e9d5ff;">
+          <span>⏭ Up Next (<span id="nextBadge">0</span>)</span>
+          <span style="font-size: 0.7rem; color: var(--text-muted);">Next 5</span>
+        </div>
+        <div class="drawer-body" id="upcomingList"></div>
+      </div>
     </aside>
   </main>
 
@@ -445,6 +809,144 @@
 
     let saved = localStorage.getItem("raj_dsa_completed");
     let completedCount = saved !== null ? parseInt(saved, 10) : 29;
+
+    // Daily history map: { "YYYY-MM-DD": [30, 31] }
+    let historyLog = {};
+    try {
+      const rawLog = localStorage.getItem("raj_dsa_history");
+      if (rawLog) historyLog = JSON.parse(rawLog);
+    } catch (e) {
+      historyLog = {};
+    }
+
+    // External Coding Platforms solved count (Target: 100 each)
+    let cpStats = { lc: 0, gfg: 0, cf: 0 };
+    try {
+      const rawCp = localStorage.getItem("raj_cp_stats");
+      if (rawCp) cpStats = { ...cpStats, ...JSON.parse(rawCp) };
+    } catch (e) {}
+
+    function saveCpStats() {
+      localStorage.setItem("raj_cp_stats", JSON.stringify(cpStats));
+    }
+
+    function stepPlatform(key, delta) {
+      cpStats[key] = Math.max(0, (cpStats[key] || 0) + delta);
+      saveCpStats();
+      if (delta > 0 && cpStats[key] === 100) launchConfetti();
+      renderCpStats();
+    }
+
+    function editPlatform(key) {
+      const labels = { lc: "LeetCode", gfg: "GeeksforGeeks", cf: "Codeforces" };
+      const val = prompt(`Enter total ${labels[key]} problems solved (Target: 100):`, cpStats[key] || 0);
+      if (val !== null && !isNaN(parseInt(val, 10))) {
+        cpStats[key] = Math.max(0, parseInt(val, 10));
+        saveCpStats();
+        renderCpStats();
+      }
+    }
+
+    function renderCpStats() {
+      document.getElementById("lcCount").textContent = cpStats.lc;
+      document.getElementById("gfgCount").textContent = cpStats.gfg;
+      document.getElementById("cfCount").textContent = cpStats.cf;
+    }
+
+    let viewDate = new Date();
+    viewDate.setDate(1);
+
+    function toDateKey(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function saveHistory() {
+      localStorage.setItem("raj_dsa_history", JSON.stringify(historyLog));
+    }
+
+    function calculateStreak() {
+      let streak = 0;
+      const cursor = new Date();
+      cursor.setHours(0, 0, 0, 0);
+
+      if (!historyLog[toDateKey(cursor)] || historyLog[toDateKey(cursor)].length === 0) {
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      while (historyLog[toDateKey(cursor)] && historyLog[toDateKey(cursor)].length > 0) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return streak;
+    }
+
+    /* Custom Free Fire Style Winged Crest SVG Generator */
+    function buildRankSvg(tier) {
+      const palettes = {
+        bronze: { c1: "#e09f3e", c2: "#7f4f24", rim: "#f4a261", gem: "#ffbe0b", stars: 1 },
+        silver: { c1: "#e2e8f0", c2: "#64748b", rim: "#ffffff", gem: "#38bdf8", stars: 2 },
+        gold: { c1: "#ffd700", c2: "#b45309", rim: "#fef08a", gem: "#ff5400", stars: 3 },
+        platinum: { c1: "#00f0ff", c2: "#0369a1", rim: "#a5f3fc", gem: "#ffffff", stars: 3 },
+        master: { c1: "#e879f9", c2: "#6b21a8", rim: "#f5d0fe", gem: "#00f0ff", stars: 4 },
+        gm: { c1: "#ff2a6d", c2: "#991b1b", rim: "#ffd700", gem: "#ffd700", stars: 5 }
+      };
+      const p = palettes[tier];
+      return `
+        <svg viewBox="0 0 100 100" width="62" height="62">
+          <defs>
+            <linearGradient id="shieldGrad_${tier}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.c1}"/>
+              <stop offset="100%" stop-color="${p.c2}"/>
+            </linearGradient>
+          </defs>
+          <!-- Battle Wings -->
+          <polygon points="8,36 28,28 26,56 12,52" fill="${p.c1}" opacity="0.85"/>
+          <polygon points="92,36 72,28 74,56 88,52" fill="${p.c1}" opacity="0.85"/>
+          <polygon points="4,46 22,42 22,64 10,62" fill="${p.rim}" opacity="0.65"/>
+          <polygon points="96,46 78,42 78,64 90,62" fill="${p.rim}" opacity="0.65"/>
+          <!-- Crown Spikes -->
+          <polygon points="34,20 42,8 50,18 58,8 66,20" fill="${p.rim}"/>
+          <!-- Main Shield -->
+          <path d="M24 22 L50 15 L76 22 L72 62 L50 88 L28 62 Z" fill="url(#shieldGrad_${tier})" stroke="${p.rim}" stroke-width="3.5"/>
+          <!-- Inner Core Diamond -->
+          <polygon points="50,30 63,48 50,68 37,48" fill="#090d16" stroke="${p.rim}" stroke-width="2"/>
+          <polygon points="50,36 58,48 50,61 42,48" fill="${p.gem}"/>
+          <!-- Bottom Tier Chevron -->
+          <polyline points="33,73 50,86 67,73" fill="none" stroke="${p.rim}" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function getRankInfo(currentSpeed, requiredPace, completed) {
+      if (completed >= TOTAL_LECTURES) {
+        return {
+          tier: "gm",
+          name: "GRANDMASTER · HEROIC",
+          cls: "rank-gm-txt",
+          sub: "All 163 Lectures Conquered!"
+        };
+      }
+      const ratio = requiredPace > 0 ? currentSpeed / requiredPace : 0;
+      if (ratio >= 1.7) {
+        return { tier: "gm", name: "GRANDMASTER", cls: "rank-gm-txt", sub: `Pace: ${ratio.toFixed(2)}x · Peak Velocity!` };
+      }
+      if (ratio >= 1.3) {
+        return { tier: "master", name: "MASTER", cls: "rank-master-txt", sub: `Pace: ${ratio.toFixed(2)}x · Next: Grandmaster (1.70x)` };
+      }
+      if (ratio >= 1.0) {
+        return { tier: "platinum", name: "PLATINUM", cls: "rank-platinum-txt", sub: `Pace: ${ratio.toFixed(2)}x · Next: Master (1.30x)` };
+      }
+      if (ratio >= 0.8) {
+        return { tier: "gold", name: "GOLD", cls: "rank-gold-txt", sub: `Pace: ${ratio.toFixed(2)}x · Next: Platinum (1.00x)` };
+      }
+      if (ratio >= 0.5) {
+        return { tier: "silver", name: "SILVER", cls: "rank-silver-txt", sub: `Pace: ${ratio.toFixed(2)}x · Next: Gold (0.80x)` };
+      }
+      return { tier: "bronze", name: "BRONZE", cls: "rank-bronze-txt", sub: `Pace: ${ratio.toFixed(2)}x · Next: Silver (0.50x)` };
+    }
 
     function getModule(lec) {
       if (lec <= 9) return "Fundamentals & C++ Basics";
@@ -465,15 +967,6 @@
       return "Dynamic Programming";
     }
 
-    function toggleSidebar(sidebarId, arrowId) {
-      const sb = document.getElementById(sidebarId);
-      const arrow = document.getElementById(arrowId);
-      sb.classList.toggle("collapsed");
-      const isCollapsed = sb.classList.contains("collapsed");
-      if (sidebarId === "leftSidebar") arrow.textContent = isCollapsed ? "▶" : "◀";
-      if (sidebarId === "rightSidebar") arrow.textContent = isCollapsed ? "◀" : "▶";
-    }
-
     function jumpToLecture(lecNum) {
       completedCount = Math.max(0, Math.min(TOTAL_LECTURES, lecNum - 1));
       localStorage.setItem("raj_dsa_completed", completedCount);
@@ -482,31 +975,59 @@
 
     function markComplete() {
       if (completedCount < TOTAL_LECTURES) {
+        const finishedLec = completedCount + 1;
         completedCount++;
         localStorage.setItem("raj_dsa_completed", completedCount);
+
+        const todayKey = toDateKey(new Date());
+        if (!Array.isArray(historyLog[todayKey])) historyLog[todayKey] = [];
+        if (!historyLog[todayKey].includes(finishedLec)) {
+          historyLog[todayKey].push(finishedLec);
+        }
+        saveHistory();
+
         launchConfetti();
         render();
       }
     }
 
     function changeLecture(delta) {
+      if (delta < 0 && completedCount > 0) {
+        const removedLec = completedCount;
+        const todayKey = toDateKey(new Date());
+        if (Array.isArray(historyLog[todayKey])) {
+          historyLog[todayKey] = historyLog[todayKey].filter(l => l !== removedLec);
+          if (historyLog[todayKey].length === 0) delete historyLog[todayKey];
+          saveHistory();
+        }
+      }
       completedCount = Math.max(0, Math.min(TOTAL_LECTURES, completedCount + delta));
       localStorage.setItem("raj_dsa_completed", completedCount);
       render();
     }
 
-    /* Self-contained Neon Confetti Engine */
+    function shiftMonth(offset) {
+      viewDate.setMonth(viewDate.getMonth() + offset);
+      renderCalendarOnly();
+    }
+
+    function jumpTodayMonth() {
+      viewDate = new Date();
+      viewDate.setDate(1);
+      renderCalendarOnly();
+    }
+
     function launchConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ["#00f0ff", "#9d4edd", "#00ff88", "#ffbe0b", "#ff3366"];
-      const particles = Array.from({ length: 65 }, () => ({
+      const colors = ["#00f0ff", "#b565ff", "#00ff88", "#ffbe0b", "#ff3366"];
+      const particles = Array.from({ length: 75 }, () => ({
         x: canvas.width / 2,
-        y: canvas.height * 0.65,
-        vx: (Math.random() - 0.5) * 14,
-        vy: (Math.random() - 1) * 14 - 4,
+        y: canvas.height * 0.5,
+        vx: (Math.random() - 0.5) * 15,
+        vy: (Math.random() - 1) * 15 - 4,
         size: Math.random() * 7 + 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: 1
@@ -519,7 +1040,7 @@
           p.x += p.vx;
           p.y += p.vy;
           p.vy += 0.35;
-          p.alpha -= 0.018;
+          p.alpha -= 0.017;
           if (p.alpha > 0) {
             active = true;
             ctx.globalAlpha = p.alpha;
@@ -533,9 +1054,75 @@
       animate();
     }
 
+    let cachedBossDateKey = toDateKey(TARGET_DATE);
+
+    function renderCalendarOnly() {
+      const grid = document.getElementById("calGrid");
+      const monthLabel = document.getElementById("calMonthLabel");
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+
+      monthLabel.textContent = viewDate.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+      });
+
+      const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+
+      const firstDayIndex = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const todayKey = toDateKey(new Date());
+      const goalKey = toDateKey(TARGET_DATE);
+
+      for (let i = 0; i < firstDayIndex; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(year, month, day);
+        const key = toDateKey(cellDate);
+        const lecsDone = historyLog[key] || [];
+
+        let classes = ["cal-day"];
+        let tag = "";
+        let tip = `${cellDate.toDateString()}`;
+
+        if (lecsDone.length > 0) {
+          classes.push("done-day");
+          tag = `+${lecsDone.length}✔`;
+          tip += ` | Completed: Lec ${lecsDone.join(", ")}`;
+        }
+        if (key === todayKey) {
+          classes.push("today-day");
+          tip += " | TODAY";
+        }
+        if (key === goalKey) {
+          classes.push("goal-day");
+          if (!tag) tag = "🏁";
+          tip += " | Original Goal Date";
+        }
+        if (key === cachedBossDateKey) {
+          classes.push("boss-day");
+          tag = "👹BOSS";
+          tip += " | FINAL BOSS: Predicted Finish Date!";
+        }
+
+        html += `
+          <div class="${classes.join(" ")}" title="${tip}">
+            <span>${day}</span>
+            ${tag ? `<span class="day-tag">${tag}</span>` : ""}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
     function render() {
       const now = new Date();
-      document.getElementById("todayDisplay").textContent = "Today: " + now.toDateString();
+      document.getElementById("todayDisplay").textContent = now.toDateString();
 
       const msPerDay = 1000 * 60 * 60 * 24;
       const daysElapsed = Math.max(1, Math.floor((now - START_DATE) / msPerDay));
@@ -555,30 +1142,64 @@
       const lagEl = document.getElementById("statLag");
       const lagSub = document.getElementById("statLagSub");
       if (diff >= 0) {
-        lagEl.textContent = `+${diff} Ahead`;
+        lagEl.textContent = `+${diff} Lecs Ahead`;
         lagEl.style.color = "var(--green)";
         lagSub.textContent = "On track to crush your goal!";
       } else {
         const behind = Math.abs(diff);
         const daysBehind = Math.ceil(behind / requiredPace);
-        lagEl.textContent = `${behind} Behind`;
+        lagEl.textContent = `${behind} Lecs Behind`;
         lagEl.style.color = "var(--red)";
-        lagSub.textContent = `~${daysBehind} days lag (Expected: ${expectedCompleted})`;
+        lagSub.textContent = `~${daysBehind} days lag (Expected: ${expectedCompleted} Lecs)`;
       }
 
       const currentSpeed = completedCount / daysElapsed;
       const remaining = TOTAL_LECTURES - completedCount;
-      if (currentSpeed > 0) {
+      let finishDate = TARGET_DATE;
+
+      if (remaining === 0) {
+        finishDate = now;
+        document.getElementById("statFinish").textContent = "CONQUERED!";
+        document.getElementById("statFinish").style.color = "var(--green)";
+      } else if (currentSpeed > 0) {
         const daysLeft = Math.ceil(remaining / currentSpeed);
-        const finishDate = new Date(now.getTime() + daysLeft * msPerDay);
+        finishDate = new Date(now.getTime() + daysLeft * msPerDay);
         document.getElementById("statFinish").textContent = finishDate.toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
           year: "numeric"
         });
+        document.getElementById("statFinish").style.color = "var(--red)";
       } else {
         document.getElementById("statFinish").textContent = "Mar 16, 2027";
       }
+
+      cachedBossDateKey = toDateKey(finishDate);
+
+      // Update Big Rank Emblem, Streak & Top Speed HUD
+      const rank = getRankInfo(currentSpeed, requiredPace, completedCount);
+      document.getElementById("rankEmblemSvg").innerHTML = buildRankSvg(rank.tier);
+      const rankBadge = document.getElementById("rankBadge");
+      rankBadge.textContent = rank.name;
+      rankBadge.className = `rank-title-big ${rank.cls}`;
+      document.getElementById("rankSub").textContent = rank.sub;
+
+      const streak = calculateStreak();
+      document.getElementById("streakBadge").textContent = `🔥 ${streak} Day Streak`;
+      document.getElementById("topSpeedBadge").textContent = `⚡ ${currentSpeed.toFixed(2)} Lecs/Day`;
+
+      // Update Today's Pace vs Expected Pace
+      const todayKey = toDateKey(now);
+      const doneTodayCount = (historyLog[todayKey] || []).length;
+      const daysUntilGoal = Math.max(1, Math.ceil((TARGET_DATE - now) / msPerDay));
+      const neededPerDayForGoal = Math.max(1, Math.ceil(remaining / daysUntilGoal));
+
+      const todayPill = document.getElementById("todayPacePill");
+      todayPill.textContent = `${doneTodayCount} / ${neededPerDayForGoal} Lecs`;
+      todayPill.className = "pace-pill " + (doneTodayCount >= neededPerDayForGoal ? "crushed" : "warn");
+
+      const speedPill = document.getElementById("speedPill");
+      speedPill.textContent = `${currentSpeed.toFixed(2)}/day (Need ${(remaining / daysUntilGoal).toFixed(2)})`;
 
       const currentLec = Math.min(TOTAL_LECTURES, completedCount + 1);
       document.getElementById("ringLecText").textContent = completedCount >= TOTAL_LECTURES ? "DONE!" : `Lec ${currentLec}`;
@@ -588,22 +1209,27 @@
         : `Lecture ${currentLec}: ${getModule(currentLec)}`;
 
       const ytQuery = encodeURIComponent(`Rohit Negi Coder Army C++ DSA Lecture ${currentLec}`);
-      document.getElementById("ytLink").href = `https://www.youtube.com/results?search_query=${ytQuery}`;
+      document.getElementById("ytLink").href = `https://youtube.com{ytQuery}`;
 
+      // Render Completed (top right drawer)
       const compList = document.getElementById("completedList");
       compList.innerHTML = "";
       document.getElementById("doneBadge").textContent = completedCount;
       for (let i = completedCount; i >= 1; i--) {
-        compList.innerHTML += `<div class="lec-item done" onclick="jumpToLecture(${i})" title="Click to set Lecture ${i} as current"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>✔</span></div>`;
+        compList.innerHTML += `<div class="lec-item done" onclick="jumpToLecture(${i})" title="Jump to Lecture ${i}"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>✔</span></div>`;
       }
 
+      // Render Up Next (bottom right drawer)
       const upList = document.getElementById("upcomingList");
       upList.innerHTML = "";
       const remCount = TOTAL_LECTURES - currentLec;
       document.getElementById("nextBadge").textContent = Math.max(0, remCount);
       for (let i = currentLec + 1; i <= TOTAL_LECTURES; i++) {
-        upList.innerHTML += `<div class="lec-item upcoming" onclick="jumpToLecture(${i})" title="Click to jump to Lecture ${i}"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>🔒</span></div>`;
+        upList.innerHTML += `<div class="lec-item upcoming" onclick="jumpToLecture(${i})" title="Jump to Lecture ${i}"><span><strong>Lec ${i}</strong> · ${getModule(i)}</span><span>🔒</span></div>`;
       }
+
+      renderCpStats();
+      renderCalendarOnly();
     }
 
     render();
